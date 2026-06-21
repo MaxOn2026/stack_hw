@@ -1,6 +1,3 @@
-from typing import Iterable
-
-
 class Stack:
     def __init__(self):
         self.stack = []
@@ -23,29 +20,3 @@ class Stack:
     @property
     def size(self):
         return len(self.stack)
-    
-    
-def is_balanced_brackets(brackets: str) -> str:
-    matching = {
-        ')': '(',
-        ']': '[',
-        '}': '{'
-        }
-    
-    opening = {'(', '[', '{'}
-    stack = Stack()
-    
-    for char in brackets:
-        if char in opening:
-            stack.push(char)
-        elif char in matching:
-            if stack.is_empty or stack.peek() != matching[char]:
-                return 'Несбалансированно'
-            stack.pop()
-            
-    if stack.is_empty:
-        return 'Сбалансированно'
-    else:
-        return 'Несбалансированно'
-    
-    
